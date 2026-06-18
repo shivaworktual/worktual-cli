@@ -11,14 +11,18 @@ python := if os_family() == "windows" { "python" } else { "python3" }
 help:
     just -l
 
-# `codex`
-alias c := codex
+# `worktual-cli`
+alias c := worktual-cli
+worktual-cli *args:
+    cargo run --bin worktual-cli -- {args}
+
+# Compatibility alias for the original binary name.
 codex *args:
     cargo run --bin codex -- {args}
 
-# `codex exec`
+# `worktual-cli exec`
 exec *args:
-    cargo run --bin codex -- exec {args}
+    cargo run --bin worktual-cli -- exec {args}
 
 # Start `codex exec-server` and run codex-tui.
 [no-cd]
@@ -33,8 +37,8 @@ file-search *args:
 
 # Build the CLI and run the app-server test client
 app-server-test-client *args:
-    cargo build -p codex-cli
-    cargo run -p codex-app-server-test-client -- --codex-bin ./target/debug/codex {args}
+    cargo build -p worktual-cli --bin worktual-cli
+    cargo run -p codex-app-server-test-client -- --codex-bin ./target/debug/worktual-cli {args}
 
 # Format the justfile, Rust, Bazel/Starlark, Python SDK code, and Python scripts.
 fmt:

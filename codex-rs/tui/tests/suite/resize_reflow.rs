@@ -456,7 +456,7 @@ fn codex_binary(repo_root: &Path) -> Result<PathBuf> {
     let fallback = repo_root.join("codex-rs/target/debug/codex");
     anyhow::ensure!(
         fallback.is_file(),
-        "codex binary is unavailable; run `cargo build -p codex-cli` first"
+        "codex binary is unavailable; run `cargo build -p worktual-cli --bin codex` first"
     );
     Ok(fallback)
 }

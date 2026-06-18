@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Worktual Local</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="header">
+          <div>
+            <h1>Worktual Local</h1>
+            <p id="statusText">Checking local runner...</p>
+          </div>
+          <button id="useRepoButton" type="button">Use Repo</button>
+        </div>
+
+        <form id="taskForm" class="runner">
+          <label>
+            <span>CLI binary</span>
+            <input id="cliBinary" name="cliBinary" autocomplete="off" />
+          </label>
+
+          <label>
+            <span>Folder path</span>
+            <input id="folder" name="folder" autocomplete="off" required />
+          </label>
+
+          <label>
+            <span>Task</span>
+            <textarea
+              id="prompt"
+              name="prompt"
+              rows="7"
+              required
+              placeholder="Create a README section, fix an error, or add a new file..."
+            ></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="runButton" type="submit">Run Task</button>
+            <button id="clearButton" type="button">Clear Output</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="output">
+        <div class="outputHeader">
+          <h2>Output</h2>
+          <span id="runState">Idle</span>
+        </div>
+        <pre id="outputText"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

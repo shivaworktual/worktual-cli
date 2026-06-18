@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage one or more Codex npm packages for release."""
+"""Stage one or more Worktual CLI npm packages for release."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
